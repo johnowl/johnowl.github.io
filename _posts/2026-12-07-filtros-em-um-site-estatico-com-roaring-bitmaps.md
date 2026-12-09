@@ -18,7 +18,7 @@ Esta é a primeira parte de uma série de artigos sobre uma alternativa: um cat�
 
 Neste artigo vamos ver o que é um Roaring bitmap e como o usamos para os filtros. Os próximos falam da busca por texto e da ordenação.
 
-O site de demonstração está em https://static-motors.johnowl.com.
+O site de demonstração está em [static-motors.johnowl.com](https://static-motors.johnowl.com).
 
 ## O que são facetas
 
