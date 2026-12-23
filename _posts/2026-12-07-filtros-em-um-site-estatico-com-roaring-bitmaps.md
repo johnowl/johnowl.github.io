@@ -8,6 +8,9 @@ categories:
     - JavaScript
 description: Como um catálogo de 100.000 carros filtra e conta resultados no navegador, sem backend, usando Roaring bitmaps.
 image: /public/images/2026-12-07/bm1-roaring-containers.png
+cover: /public/images/2026-12-07/estacionamento.jpg
+cover_small: /public/images/2026-12-07/estacionamento-800.jpg
+cover_credit: Foto de <a href="https://unsplash.com/photos/_TPM6Z12Hk4">Iain</a> no Unsplash
 ---
 
 ## Introdução

@@ -1,0 +1,20 @@
+{%- assign ano_atual = "" -%}
+{%- for post in include.posts offset: include.offset -%}
+  {%- assign ano = post.date | date: "%Y" -%}
+  {%- if ano != ano_atual -%}
+    {%- unless forloop.first %}</ol></section>{% endunless %}
+    <section class="year-group">
+      <h2 class="year">{{ ano }}</h2>
+      <ol class="post-rows">
+    {%- assign ano_atual = ano -%}
+  {%- endif %}
+        <li class="post-row">
+          <span class="date">{% include date.html date=post.date short=true %}</span>
+          <div class="post-row-body">
+            <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
+            {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+          </div>
+          {% include tags.html post=post limit=2 links=true %}
+        </li>
+  {%- if forloop.last %}</ol></section>{% endif -%}
+{%- endfor -%}

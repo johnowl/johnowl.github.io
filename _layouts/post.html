@@ -1,48 +1,161 @@
 ---
 layout: default
 ---
-
-<div class="post">
-  <h1 class="post-title">{{ page.title }}</h1>
-  <span class="post-date">{{ page.date | date_to_string }}</span>
-  {{ content }}
-
-  {% if page.comments %}
-  <p>Caso tenha dúvidas ou sugestões, utilize a caixa de comentários abaixo ou entre em contato pelo twitter em <a href="https://twitter.com/john_owl" target="_blank">@john_owl</a></p>
+{%- assign cover_ext = page.image | split: "." | last | downcase -%}
+{%- if page.cover -%}{%- assign has_photo = true -%}{%- elsif page.image and cover_ext != "png" -%}{%- assign has_photo = true -%}{%- else -%}{%- assign has_photo = false -%}{%- endif -%}
+<article class="post{% unless has_photo %} post--no-cover{% endunless %}">
+  {% if has_photo %}
+  <div class="post-cover">
+    {% include cover.html post=page loading="eager" %}
+    {% if page.cover_credit %}<p class="cover-credit">{{ page.cover_credit }}</p>{% endif %}
+  </div>
   {% endif %}
-  <div class="addthis_inline_share_toolbox"></div>
-</div>
 
-{% if page.comments %}
-  <div id="disqus_thread"></div>
-  <script>
-  var disqus_config = function () {
-  this.page.url = '{{ site.url }}/{{ page.slug }}';  
-  this.page.identifier = '{{ page.slug }}';
-  };
+  <header class="post-head wrap">
+    <div class="post-head-card">
+      <p class="crumbs"><a href="{{ site.baseurl }}/">Posts</a>{% if page.categories.size > 0 %} <span>/</span> {{ page.categories.first }}{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="meta">{% include date.html date=page.date %} · {% include read-time.html content=content %} de leitura · @johnowl</p>
+      {% include tags.html post=page limit=4 links=true %}
+    </div>
+  </header>
 
-  (function() { 
-  var d = document, s = d.createElement('script');
-  s.src = '//blog-johnowl-com.disqus.com/embed.js';
-  s.setAttribute('data-timestamp', +new Date());
-  (d.head || d.body).appendChild(s);
+  <div class="post-grid wrap">
+    <aside class="toc" aria-label="Neste post">
+      <p class="eyebrow">Neste post</p>
+      <ol id="toc"></ol>
+    </aside>
+
+    <div class="post-main">
+      <div class="prose" id="prose">
+        {{ content }}
+      </div>
+
+      <div class="author-box">
+        <img src="{{ site.baseurl }}/public/img/logo.svg" alt="" width="56" height="56">
+        <div>
+          <p class="author-handle">@johnowl</p>
+          <p>Escreve sobre Kotlin, JVM e estruturas de dados. Código no <a href="https://github.com/johnowl">GitHub</a>, conversa no <a href="https://www.linkedin.com/in/jpg01/">LinkedIn</a> e no <a href="https://x.com/john_owl">X (@john_owl)</a>.</p>
+        </div>
+      </div>
+
+      <nav class="prev-next" aria-label="Outros posts">
+        {% if page.previous %}
+        <a class="pn pn--prev" href="{{ site.baseurl }}{{ page.previous.url }}"><span>← Anterior</span>{{ page.previous.title }}</a>
+        {% else %}<span></span>{% endif %}
+        {% if page.next %}
+        <a class="pn pn--next" href="{{ site.baseurl }}{{ page.next.url }}"><span>Próximo →</span>{{ page.next.title }}</a>
+        {% endif %}
+      </nav>
+    </div>
+
+    <aside class="share" aria-label="Compartilhar">
+      <p class="eyebrow">Compartilhar</p>
+      {% assign share_url = site.url | append: page.url | url_encode %}
+      <a href="https://x.com/intent/post?url={{ share_url }}&text={{ page.title | url_encode }}">X</a> ·
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}">LinkedIn</a> ·
+      <button type="button" class="link-btn" data-copy="{{ site.url }}{{ page.url }}">copiar link</button>
+    </aside>
+  </div>
+</article>
+
+{%- comment -%} Relacionados: posts que dividem uma categoria; completa com os mais recentes {%- endcomment -%}
+{%- assign rel = "" | split: "" -%}
+{%- assign rel_urls = page.url -%}
+{%- for p in site.posts -%}
+  {%- if rel.size < 3 -%}
+    {%- unless rel_urls contains p.url -%}
+      {%- for c in p.categories -%}
+        {%- if page.categories contains c -%}{%- assign rel = rel | push: p -%}{%- assign rel_urls = rel_urls | append: " " | append: p.url -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for p in site.posts -%}
+  {%- if rel.size < 3 -%}
+    {%- unless rel_urls contains p.url -%}{%- assign rel = rel | push: p -%}{%- assign rel_urls = rel_urls | append: " " | append: p.url -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+<section class="related">
+  <div class="cobogo-strip" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Leia também</h2>
+    <div class="related-grid">
+      {% for p in rel %}
+      <a class="related-card" href="{{ site.baseurl }}{{ p.url }}">
+        {% include cover.html post=p small=true %}
+        <div>
+          <span class="date">{% include date.html date=p.date %}</span>
+          <h3>{{ p.title }}</h3>
+          <span class="more">Ler →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Sumário a partir dos h2 do post
+  (function () {
+    var toc = document.getElementById('toc');
+    var hs = document.querySelectorAll('#prose h2');
+    if (hs.length < 2) { toc.closest('.toc').classList.add('toc--empty'); return; }
+    hs.forEach(function (h, i) {
+      if (!h.id) h.id = 'secao-' + (i + 1);
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent;
+      li.appendChild(a); toc.appendChild(li);
+    });
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+    var fixo = null; // seção escolhida pelo clique; vale até o leitor rolar a página
+
+    function marcar(id) {
+      links.forEach(function (l) {
+        l.classList.toggle('active', decodeURIComponent(l.hash.slice(1)) === id);
+      });
+    }
+
+    // Seção atual = último h2 que já passou do topo da tela.
+    // No fim da página, a última seção vence (ela pode ser curta demais para chegar ao topo).
+    function atual() {
+      if (fixo) return fixo;
+      var id = hs[0].id;
+      var limite = 120;
+      for (var i = 0; i < hs.length; i++) {
+        if (hs[i].getBoundingClientRect().top <= limite) id = hs[i].id; else break;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = hs[hs.length - 1].id;
+      return id;
+    }
+
+    var pendente = false;
+    function atualizar() {
+      if (pendente) return;
+      pendente = true;
+      requestAnimationFrame(function () { pendente = false; marcar(atual()); });
+    }
+
+    links.forEach(function (l) {
+      l.addEventListener('click', function () { fixo = decodeURIComponent(l.hash.slice(1)); marcar(fixo); });
+    });
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { fixo = null; }, { passive: true });
+    });
+    if (location.hash) {
+      var alvo = decodeURIComponent(location.hash.slice(1));
+      if (document.getElementById(alvo)) fixo = alvo;
+    }
+    window.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
   })();
-  </script>
-  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-{% endif %}
-
-<div class="related">
-  <h2>Related Posts</h2>
-  <ul class="related-posts">
-    {% for post in site.related_posts limit:3 %}
-      <li>
-        <h3>
-          <a href="{{ post.url }}">
-            {{ post.title }}
-            <small>{{ post.date | date_to_string }}</small>
-          </a>
-        </h3>
-      </li>
-    {% endfor %}
-  </ul>
-</div>
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.textContent = 'link copiado'; setTimeout(function () { b.textContent = 'copiar link'; }, 1600);
+      });
+    });
+  });
+</script>

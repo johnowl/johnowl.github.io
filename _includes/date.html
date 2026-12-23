@@ -1,0 +1,3 @@
+{%- assign meses = "JAN,FEV,MAR,ABR,MAI,JUN,JUL,AGO,SET,OUT,NOV,DEZ" | split: "," -%}
+{%- assign m = include.date | date: "%-m" | minus: 1 -%}
+{%- if include.short -%}{{ include.date | date: "%d" }} {{ meses[m] }}{%- else -%}{{ include.date | date: "%d" }} {{ meses[m] }} {{ include.date | date: "%Y" }}{%- endif -%}

@@ -8,6 +8,9 @@ categories:
     - JavaScript
 description: Como um bitmap guarda conjuntos de números com um bit por número, usando como exemplo as permissões de um usuário.
 image: /public/images/2026-12-02/bm0-operacoes.png
+cover: /public/images/2026-12-02/pixels.jpg
+cover_small: /public/images/2026-12-02/pixels-800.jpg
+cover_credit: Foto de <a href="https://unsplash.com/photos/GVA5WMuOun8">Logan Voss</a> no Unsplash
 ---
 
 ## Introdução

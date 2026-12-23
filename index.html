@@ -2,35 +2,65 @@
 layout: default
 title: Home
 ---
+{% if paginator.page == 1 %}
+<section class="wrap latest">
+  <p class="eyebrow">Mais recente</p>
+  {% assign f = paginator.posts.first %}
+  <a class="featured" href="{{ site.baseurl }}{{ f.url }}">
+    <div class="featured-media">{% include cover.html post=f loading="eager" %}</div>
+    <div class="featured-body">
+      <p class="meta">{% include date.html date=f.date %} · {% include read-time.html content=f.content %} de leitura</p>
+      <h2>{{ f.title }}</h2>
+      {% if f.description %}<p>{{ f.description }}</p>{% endif %}
+      {% include tags.html post=f limit=3 %}
+      <span class="btn">Ler o post →</span>
+    </div>
+  </a>
 
-<div class="posts">
-  {% for post in paginator.posts %}
-  <div class="post">
-    <h1 class="post-title">
-      <a href="{{ post.url }}">
-        {{ post.title }}
-      </a>
-    </h1>
-     {{ post.description }}
-    <span class="post-date">{{ post.date | date_to_string }}</span>
-    
+  <div class="secondary">
+    {% for p in paginator.posts offset: 1 limit: 2 %}
+    <a class="card-h" href="{{ site.baseurl }}{{ p.url }}">
+      <div class="card-h-media">{% include cover.html post=p small=true %}</div>
+      <div>
+        <p class="meta">{% include date.html date=p.date %} · {% include read-time.html content=p.content %}</p>
+        <h3>{{ p.title }}</h3>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
   </div>
-  {% endfor %}
-</div>
+</section>
 
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ site.baseurl }}/page{{paginator.next_page}}">Antigos</a>
-  {% else %}
-    <span class="pagination-item older">Antigos</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    {% if paginator.page == 2 %}
-      <a class="pagination-item newer" href="{{ site.baseurl }}/">Novos</a>
-    {% else %}
-      <a class="pagination-item newer" href="{{ site.baseurl }}/page{{paginator.previous_page}}">Novos</a>
-    {% endif %}
-  {% else %}
-    <span class="pagination-item newer">Novos</span>
-  {% endif %}
+<section class="archive-band">
+  <div class="cobogo-wall" aria-hidden="true"></div>
+  <div class="archive-label">
+    <h2>Arquivo</h2>
+    <p>Todos os posts, do mais novo ao mais antigo.</p>
+  </div>
+</section>
+
+<div class="wrap archive">
+  {% include post-list.html posts=paginator.posts offset=3 %}
 </div>
+{% else %}
+<section class="wrap archive archive--page">
+  <p class="eyebrow">Arquivo · página {{ paginator.page }} de {{ paginator.total_pages }}</p>
+  {% include post-list.html posts=paginator.posts offset=0 %}
+</section>
+{% endif %}
+
+<nav class="wrap pagination" aria-label="Paginação">
+  <div>
+    {% if paginator.previous_page %}
+      {% if paginator.page == 2 %}
+      <a class="btn-outline" href="{{ site.baseurl }}/">← Posts novos</a>
+      {% else %}
+      <a class="btn-outline" href="{{ site.baseurl }}/page{{ paginator.previous_page }}">← Posts novos</a>
+      {% endif %}
+    {% endif %}
+    {% if paginator.next_page %}
+      <a class="btn-outline" href="{{ site.baseurl }}/page{{ paginator.next_page }}">Posts antigos →</a>
+    {% endif %}
+  </div>
+  <span>página {{ paginator.page }} de {{ paginator.total_pages }}</span>
+</nav>
