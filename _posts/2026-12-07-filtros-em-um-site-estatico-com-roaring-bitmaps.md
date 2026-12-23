@@ -242,7 +242,7 @@ const result = clauses.size
   : this.all;
 ```
 
-O `live()` remove do resultado os carros que foram apagados ou alterados depois do build. Vamos falar disso no terceiro artigo.
+O `live()` remove do resultado os carros que foram apagados ou alterados depois do build. Vamos falar disso no último artigo da série.
 
 ## As contagens das facetas
 

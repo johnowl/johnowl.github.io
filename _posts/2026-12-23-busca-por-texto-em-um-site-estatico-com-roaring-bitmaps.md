@@ -147,4 +147,4 @@ Carros criados depois do build trazem palavras novas. Elas ficam no segmento del
 
 Como vimos, a busca por texto pode usar a mesma estrutura dos filtros: um índice invertido em que cada palavra é um Roaring bitmap. Com normalização, prefixo para quem está digitando e sugestões, cada busca leva de 1 a 2 milissegundos no navegador. A vantagem é que busca e filtros se combinam de graça, porque tudo é bitmap. A desvantagem é a falta de ranking por relevância, que um motor de busca de verdade oferece.
 
-No próximo artigo vamos ver como a busca corrige erros de digitação, começando pelo que é a distância de Levenshtein e por que vale a pena contar a troca de duas letras vizinhas como um erro só.
+{% assign erros = site.posts | where: "slug", "corrigindo-erros-de-digitacao-com-a-distancia-de-levenshtein" | first %}No {% if erros %}[próximo artigo]({{ site.baseurl }}{{ erros.url }}){% else %}próximo artigo{% endif %} vamos ver como a busca corrige erros de digitação, começando pelo que é a distância de Levenshtein e por que vale a pena contar a troca de duas letras vizinhas como um erro só.

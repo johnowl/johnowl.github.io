@@ -4,6 +4,10 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  # Rebuild diário para publicar posts agendados (posts com data futura só
+  # entram no site quando a data chega).
+  schedule:
+    - cron: "0 7 * * *"
 
 permissions:
   contents: read
