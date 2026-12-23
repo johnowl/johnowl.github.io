@@ -384,4 +384,4 @@ Isso reduz muito a superfície de ataque. Sem API, não há endpoint para recebe
 
 A desvantagem é o download inicial do índice, que cresce com o catálogo, e o fato de que a lista de carros ainda depende da rede: sem os arquivos dos cards em cache perto do visitante, um clique custa o mesmo que em um site com backend.
 
-No próximo artigo vamos ver como a busca por texto usa os mesmos bitmaps, inclusive com correção de erros de digitação.
+No [próximo artigo]({{ site.baseurl }}/busca-por-texto-em-um-site-estatico-com-roaring-bitmaps/) vamos ver como a busca por texto usa os mesmos bitmaps.
