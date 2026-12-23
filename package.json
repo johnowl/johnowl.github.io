@@ -1,0 +1,12 @@
+{
+  "name": "blog-johnowl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "minify": "node scripts/minify.mjs _site"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "html-minifier-terser": "^7.2.0"
+  }
+}

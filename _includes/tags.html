@@ -1,0 +1,3 @@
+{%- if include.post.categories.size > 0 -%}
+<ul class="tags">{% for c in include.post.categories limit: include.limit %}{% assign tag = c | downcase %}<li>{% if include.links %}<a href="{{ site.baseurl }}/busca/?q={{ tag | url_encode }}">{{ tag }}</a>{% else %}{{ tag }}{% endif %}</li>{% endfor %}</ul>
+{%- endif -%}

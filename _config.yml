@@ -18,13 +18,18 @@ author:
 
 paginate:         10
 
-# Gems
-gems: 
-  - jekyll-paginate
-  - jekyll-gist
-  - jekyll-sitemap
-
 plugins: 
   - jekyll-paginate
   - jekyll-gist
   - jekyll-sitemap  
+
+# Arquivos que não entram no site
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - node_modules
+  - vendor
+  - scripts
+  - .github

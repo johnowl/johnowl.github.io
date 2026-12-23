@@ -1,0 +1,23 @@
+<header class="site-header wrap">
+  <a class="brand" href="{{ site.baseurl }}/">
+    <img src="{{ site.baseurl }}/public/img/logo.svg" alt="" width="52" height="52">
+    <span class="brand-text">
+      <span class="brand-name">{{ site.title }}</span>
+      <span class="brand-tagline">Um blog sobre desenvolvimento de software</span>
+    </span>
+  </a>
+  <div class="busca" role="search">
+    <svg class="busca-icone" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <label class="sr-only" for="busca">Buscar no blog</label>
+    <input id="busca" type="search" placeholder="Buscar posts, tags, código…" autocomplete="off" spellcheck="false"
+      role="combobox" aria-autocomplete="list" aria-controls="busca-painel" aria-expanded="false">
+    <kbd class="busca-atalho" aria-hidden="true">/</kbd>
+    <div id="busca-painel" class="busca-painel" role="listbox" hidden></div>
+  </div>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="{{ site.baseurl }}/"{% if page.layout == 'post' or page.title == 'Home' %} class="active"{% endif %}>Posts</a>
+    <a href="{{ site.baseurl }}/sobre/"{% if page.url == '/sobre/' %} class="active"{% endif %}>Sobre</a>
+    <a href="{{ site.baseurl }}/atom.xml">RSS</a>
+    <a class="btn-outline" href="https://github.com/johnowl">GitHub</a>
+  </nav>
+</header>

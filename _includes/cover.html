@@ -1,0 +1,8 @@
+{%- assign cov = include.post.cover | default: include.post.image -%}
+{%- if include.small and include.post.cover_small -%}{%- assign cov = include.post.cover_small -%}{%- endif -%}
+{%- if cov -%}
+{%- assign ext = cov | split: "." | last | downcase -%}
+<img class="cover{% if ext == 'png' %} cover--diagram{% endif %}" src="{{ site.baseurl }}{{ cov }}" alt="" loading="{{ include.loading | default: 'lazy' }}">
+{%- else -%}
+<div class="cover cover--empty" aria-hidden="true"><img src="{{ site.baseurl }}/public/img/logo.svg" alt=""></div>
+{%- endif -%}
