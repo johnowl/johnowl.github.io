@@ -150,4 +150,4 @@ O catálogo de demonstração tem dados sintéticos e um vocabulário de 801 pal
 
 A distância de Levenshtein mede quantas inserções, remoções e substituições separam duas palavras, e pode ser calculada com uma tabela em que cada célula depende só das vizinhas. Somando a transposição de letras vizinhas, que é um dos erros mais comuns de quem digita, "adui" passa a ficar a um erro de "audi", como deveria. Com um limite de erros por tamanho de palavra e a desistência antecipada, a correção cabe em poucos milissegundos no navegador, sem backend.
 
-No próximo artigo vamos ver a ordenação e como o site recebe atualizações sem gerar tudo de novo.
+No próximo artigo vamos ver a ordenação: como mostrar os mais baratos ou os mais potentes primeiro, se bitmaps não sabem nada de ordem.
