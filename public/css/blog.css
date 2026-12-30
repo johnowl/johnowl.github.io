@@ -10,11 +10,45 @@
   --ouro-texto: #865D00;
   --preto: #141414;
   --branco: #FFFDF8;
+  --azul-fundo: #1D4FA8;
+  --realce: #EEF2FA;
+  --marca-texto: #F5DFA6;
+  --codigo-inline: #ECE6DA;
+  --rodape: #2A2824;
+  --sombra: rgba(42, 40, 36, .14);
+  --cobogo: url("../img/cobogo.svg");
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "Jost", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --wrap: 1280px;
   --radius: 6px;
+  color-scheme: light;
+}
+
+/* Tema escuro: segue a preferência do sistema */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #171614;
+    --concreto: #34312C;
+    --concreto-escuro: #4A463F;
+    --tinta: #ECE6DA;
+    --tinta-suave: #ABA498;
+    --azul: #8FB4F5;
+    --azul-fundo: #2D5FBF;
+    --ouro-texto: #B39257;
+    --preto: #0E0D0C;
+    --branco: #201E1B;
+    --realce: #26303F;
+    --marca-texto: #5A4510;
+    --codigo-inline: #2C2925;
+    --rodape: #0E0D0C;
+    --sombra: rgba(0, 0, 0, .5);
+    --cobogo: url("../img/cobogo-noite.svg");
+    color-scheme: dark;
+  }
+  .prose pre, .prose .highlight { border: 1px solid var(--concreto); }
+  .prose .highlight pre { border: 0; }
+  .prose img, .cover--diagram { filter: brightness(.92); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,7 +66,7 @@ a:hover { color: var(--tinta); }
 :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
 .wrap { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--azul); color: #fff; padding: 8px 12px; z-index: 10; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--azul-fundo); color: #fff; padding: 8px 12px; z-index: 10; }
 .skip:focus { left: 8px; }
 
 .eyebrow {
@@ -58,7 +92,7 @@ a:hover { color: var(--tinta); }
   font: 500 15px/1.4 var(--sans);
   text-decoration: none;
 }
-.btn { background: var(--azul); color: #fff; }
+.btn { background: var(--azul-fundo); color: #fff; }
 .btn-outline { border: 1.5px solid var(--tinta); color: var(--tinta); }
 .btn-outline:hover { background: var(--tinta); color: var(--papel); }
 
@@ -74,9 +108,9 @@ a:hover { color: var(--tinta); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tags a { color: inherit; text-decoration: none; }
-.tags li:has(a):hover { background: var(--azul); }
+.tags li:has(a):hover { background: var(--azul-fundo); }
 .tags li:has(a):hover a { color: #fff; }
-mark { background: #F5DFA6; color: inherit; border-radius: 2px; padding: 0 1px; }
+mark { background: var(--marca-texto); color: inherit; border-radius: 2px; padding: 0 1px; }
 
 /* Busca */
 .busca { position: relative; flex: 1; max-width: 340px; margin-left: auto; }
@@ -109,7 +143,7 @@ mark { background: #F5DFA6; color: inherit; border-radius: 2px; padding: 0 1px; 
   background: var(--branco);
   border: 1px solid var(--concreto);
   border-radius: 10px;
-  box-shadow: 0 18px 40px rgba(42, 40, 36, .14);
+  box-shadow: 0 18px 40px var(--sombra);
 }
 .busca-sug { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 4px 12px; border-bottom: 1px solid var(--concreto); margin-bottom: 6px; }
 .chip {
@@ -117,10 +151,10 @@ mark { background: #F5DFA6; color: inherit; border-radius: 2px; padding: 0 1px; 
   background: var(--papel); font: 400 13px var(--mono); color: var(--tinta); cursor: pointer;
 }
 .chip--tag { background: var(--concreto); }
-.chip:hover, .chip.ativa { background: var(--azul); border-color: var(--azul); color: #fff; }
+.chip:hover, .chip.ativa { background: var(--azul-fundo); border-color: var(--azul-fundo); color: #fff; }
 .busca-res { list-style: none; margin: 0; padding: 0; }
 .busca-res a { display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: var(--tinta); }
-.busca-res a:hover, .busca-res a.ativa { background: #EEF2FA; }
+.busca-res a:hover, .busca-res a.ativa { background: var(--realce); }
 .busca-res strong { display: block; font: 400 21px/1.2 var(--serif); }
 .busca-data { display: block; margin-bottom: 2px; font: 500 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ouro-texto); }
 .busca-trecho { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--tinta-suave); }
@@ -203,7 +237,7 @@ mark { background: #F5DFA6; color: inherit; border-radius: 2px; padding: 0 1px; 
 
 /* Cobogó */
 .cobogo-strip, .cobogo-wall {
-  background: url("../img/cobogo.svg") 0 0 / 120px 120px repeat;
+  background: var(--cobogo) 0 0 / 120px 120px repeat;
 }
 .cobogo-strip { height: 120px; }
 .cobogo-strip--dark { height: 80px; background-image: url("../img/cobogo-dark.svg"); background-size: 80px 80px; }
@@ -318,7 +352,7 @@ mark { background: #F5DFA6; color: inherit; border-radius: 2px; padding: 0 1px; 
 .prose :not(pre) > code {
   padding: 1px 6px;
   border-radius: 3px;
-  background: #ECE6DA;
+  background: var(--codigo-inline);
   font: 400 .86em var(--mono);
   color: var(--tinta);
 }
@@ -400,15 +434,15 @@ mark { background: #F5DFA6; color: inherit; border-radius: 2px; padding: 0 1px; 
 .page-title { margin: 0 0 32px; font: 400 64px/1.05 var(--serif); }
 
 /* Rodapé */
-.site-footer { background: var(--tinta); color: #C9C2B5; }
+.site-footer { background: var(--rodape); color: #C9C2B5; }
 .footer-inner { display: flex; justify-content: space-between; gap: 48px; padding: 56px 0 40px; }
-.brand--light { color: var(--papel); }
+.brand--light { color: #F6F3EC; }
 .site-footer p { margin: 14px 0 0; font-size: 14px; }
 .footer-links { display: flex; gap: 72px; margin: 0; padding: 0; list-style: none; }
 .footer-links a { text-decoration: none; display: flex; flex-direction: column; gap: 4px; }
 .footer-links strong { font: 500 14px var(--sans); color: var(--ouro); }
 .footer-links span { font: 400 13px var(--mono); color: #C9C2B5; }
-.footer-links a:hover span { color: var(--papel); }
+.footer-links a:hover span { color: #F6F3EC; }
 .site-footer .copyright { margin: 0 auto; padding: 0 0 40px; font-size: 13px; color: #8A847A; }
 
 /* Responsivo */
