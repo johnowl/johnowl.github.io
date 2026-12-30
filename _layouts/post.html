@@ -71,8 +71,9 @@ layout: default
     {%- endunless -%}
   {%- endif -%}
 {%- endfor -%}
+{%- comment -%} Posts com `destaque: false` não entram como "mais recentes" no complemento {%- endcomment -%}
 {%- for p in site.posts -%}
-  {%- if rel.size < 3 -%}
+  {%- if rel.size < 3 and p.destaque != false -%}
     {%- unless rel_urls contains p.url -%}{%- assign rel = rel | push: p -%}{%- assign rel_urls = rel_urls | append: " " | append: p.url -%}{%- endunless -%}
   {%- endif -%}
 {%- endfor -%}

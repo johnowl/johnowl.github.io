@@ -3,9 +3,21 @@ layout: default
 title: Home
 ---
 {% if paginator.page == 1 %}
+{%- comment -%}
+  Posts com `destaque: false` no front matter não aparecem em "Mais recente"
+  nem nos dois cards ao lado, mas continuam no arquivo logo abaixo.
+{%- endcomment -%}
+{%- assign candidatos = paginator.posts | where_exp: "p", "p.destaque != false" -%}
+{%- assign urls_destaque = " " -%}
+{%- for p in candidatos limit: 3 -%}{%- assign urls_destaque = urls_destaque | append: p.url | append: " " -%}{%- endfor -%}
+{%- assign arquivo = "" | split: "" -%}
+{%- for p in paginator.posts -%}
+  {%- assign chave = " " | append: p.url | append: " " -%}
+  {%- unless urls_destaque contains chave -%}{%- assign arquivo = arquivo | push: p -%}{%- endunless -%}
+{%- endfor -%}
 <section class="wrap latest">
   <p class="eyebrow">Mais recente</p>
-  {% assign f = paginator.posts.first %}
+  {% assign f = candidatos.first %}
   <a class="featured" href="{{ site.baseurl }}{{ f.url }}">
     <div class="featured-media">{% include cover.html post=f loading="eager" %}</div>
     <div class="featured-body">
@@ -18,7 +30,7 @@ title: Home
   </a>
 
   <div class="secondary">
-    {% for p in paginator.posts offset: 1 limit: 2 %}
+    {% for p in candidatos offset: 1 limit: 2 %}
     <a class="card-h" href="{{ site.baseurl }}{{ p.url }}">
       <div class="card-h-media">{% include cover.html post=p small=true %}</div>
       <div>
@@ -40,7 +52,7 @@ title: Home
 </section>
 
 <div class="wrap archive">
-  {% include post-list.html posts=paginator.posts offset=3 %}
+  {% include post-list.html posts=arquivo offset=0 %}
 </div>
 {% else %}
 <section class="wrap archive archive--page">
