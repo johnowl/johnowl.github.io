@@ -6,6 +6,10 @@ categories:
     - Algoritmos
     - JavaScript
 description: O que é a distância de Levenshtein, por que contar a troca de duas letras vizinhas como um erro só e como a busca do catálogo corrige erros de digitação no navegador.
+image: /public/images/2026-12-30/distancia.jpg
+cover: /public/images/2026-12-30/distancia.jpg
+cover_small: /public/images/2026-12-30/distancia-800.jpg
+cover_credit: Foto de <a href="https://unsplash.com/@jcyapsf">Jessica Yap</a> no Unsplash
 ---
 
 ## Introdução
